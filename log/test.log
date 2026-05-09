@@ -340,3 +340,454 @@ EmployeeTest: test_should_not_be_valid_without_employment_type
 --------------------------------------------------------------
   [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
   [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees_supports_pagination
+--------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.3ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 1"], ["job_title", "Product Manager"], ["department", "Data"], ["country", "Canada"], ["salary", "36983.0"], ["email", "[FILTERED]"], ["date_of_joining", "2023-09-01"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.302451"], ["updated_at", "2026-05-09 12:23:16.302451"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 2"], ["job_title", "Software Engineer"], ["department", "Data"], ["country", "Germany"], ["salary", "84671.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-07-10"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.304417"], ["updated_at", "2026-05-09 12:23:16.304417"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.3ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 3"], ["job_title", "Data Analyst"], ["department", "Data"], ["country", "UK"], ["salary", "78016.0"], ["email", "[FILTERED]"], ["date_of_joining", "2024-05-03"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.305617"], ["updated_at", "2026-05-09 12:23:16.305617"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 4"], ["job_title", "DevOps Engineer"], ["department", "Design"], ["country", "USA"], ["salary", "40801.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-05-04"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.306905"], ["updated_at", "2026-05-09 12:23:16.306905"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.3ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 5"], ["job_title", "Software Engineer"], ["department", "Engineering"], ["country", "Germany"], ["salary", "162876.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-03-08"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.308281"], ["updated_at", "2026-05-09 12:23:16.308281"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 6"], ["job_title", "Designer"], ["department", "Engineering"], ["country", "India"], ["salary", "98042.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-04-17"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.309501"], ["updated_at", "2026-05-09 12:23:16.309501"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees?page=1&per_page=3" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#index as HTML
+  Parameters: {"page"=>"1", "per_page"=>"3"}
+  [1m[36mEmployee Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees"[0m
+  [1m[36mEmployee Load (0.5ms)[0m  [1m[34mSELECT "employees".* FROM "employees" ORDER BY "employees"."full_name" ASC LIMIT $1 OFFSET $2[0m  [["LIMIT", 3], ["OFFSET", 0]]
+Completed 200 OK in 5ms (Views: 0.5ms | ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+-------------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees/:id_returns_404_for_missing_employee
+-------------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 7"], ["job_title", "Product Manager"], ["department", "Finance"], ["country", "UK"], ["salary", "99455.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-01-11"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.348412"], ["updated_at", "2026-05-09 12:23:16.348412"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees/999999" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#show as HTML
+  Parameters: {"id"=>"999999"}
+  [1m[36mEmployee Load (0.3ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."id" = $1 LIMIT $2[0m  [["id", 999999], ["LIMIT", 1]]
+Filter chain halted as :set_employee rendered or redirected
+Completed 404 Not Found in 1ms (Views: 0.0ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+----------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_POST_/api/v1/employees_creates_employee_with_valid_data
+----------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.3ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 8"], ["job_title", "Product Manager"], ["department", "Engineering"], ["country", "UK"], ["salary", "80298.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-01-05"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.352058"], ["updated_at", "2026-05-09 12:23:16.352058"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEmployee Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees"[0m
+Started POST "/api/v1/employees" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#create as HTML
+  Parameters: {"employee"=>{"full_name"=>"Employee 9", "job_title"=>"Data Analyst", "department"=>"Engineering", "country"=>"Germany", "salary"=>"114210.0", "email"=>"[FILTERED]", "date_of_joining"=>"2025-07-03", "employment_type"=>"full_time"}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 9"], ["job_title", "Data Analyst"], ["department", "Engineering"], ["country", "Germany"], ["salary", "114210.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-07-03"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.357593"], ["updated_at", "2026-05-09 12:23:16.357593"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 2ms (Views: 0.1ms | ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mEmployee Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees_supports_search_by_name
+------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 10"], ["job_title", "Product Manager"], ["department", "Finance"], ["country", "Germany"], ["salary", "187336.0"], ["email", "[FILTERED]"], ["date_of_joining", "2021-12-14"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.360249"], ["updated_at", "2026-05-09 12:23:16.360249"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Varsha Raikwar"], ["job_title", "Product Manager"], ["department", "Data"], ["country", "USA"], ["salary", "106045.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-07-21"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.361192"], ["updated_at", "2026-05-09 12:23:16.361192"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees?search=Varsha" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#index as HTML
+  Parameters: {"search"=>"Varsha"}
+  [1m[36mEmployee Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" WHERE (full_name ILIKE $1)[0m  [[nil, "%Varsha%"]]
+  [1m[36mEmployee Load (0.2ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE (full_name ILIKE $1) ORDER BY "employees"."full_name" ASC LIMIT $2 OFFSET $3[0m  [[nil, "%Varsha%"], ["LIMIT", 25], ["OFFSET", 0]]
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.7ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_DELETE_/api/v1/employees/:id_deletes_employee
+------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 11"], ["job_title", "Designer"], ["department", "Engineering"], ["country", "Germany"], ["salary", "127514.0"], ["email", "[FILTERED]"], ["date_of_joining", "2021-10-07"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.364738"], ["updated_at", "2026-05-09 12:23:16.364738"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEmployee Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees"[0m
+Started DELETE "/api/v1/employees/34" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#destroy as HTML
+  Parameters: {"id"=>"34"}
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."id" = $1 LIMIT $2[0m  [["id", 34], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Destroy (0.2ms)[0m  [1m[31mDELETE FROM "employees" WHERE "employees"."id" = $1[0m  [["id", 34]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 204 No Content in 1ms (ActiveRecord: 0.3ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mEmployee Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees/:id_returns_employee
+---------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 12"], ["job_title", "Product Manager"], ["department", "Engineering"], ["country", "Germany"], ["salary", "191188.0"], ["email", "[FILTERED]"], ["date_of_joining", "2023-04-02"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.368168"], ["updated_at", "2026-05-09 12:23:16.368168"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees/35" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#show as HTML
+  Parameters: {"id"=>"35"}
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."id" = $1 LIMIT $2[0m  [["id", 35], ["LIMIT", 1]]
+Completed 200 OK in 0ms (Views: 0.2ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+----------------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees/average_salary_by_title_returns_average
+----------------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 13"], ["job_title", "Software Engineer"], ["department", "HR"], ["country", "Germany"], ["salary", "95287.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-05-20"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.370895"], ["updated_at", "2026-05-09 12:23:16.370895"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 14"], ["job_title", "Engineer"], ["department", "Engineering"], ["country", "India"], ["salary", "60000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2026-02-05"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.371760"], ["updated_at", "2026-05-09 12:23:16.371760"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 15"], ["job_title", "Engineer"], ["department", "Finance"], ["country", "India"], ["salary", "80000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-02-22"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.372698"], ["updated_at", "2026-05-09 12:23:16.372698"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees/average_salary_by_title?country=India&job_title=Engineer" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#average_salary_by_title as HTML
+  Parameters: {"country"=>"India", "job_title"=>"Engineer"}
+  [1m[36mEmployee Average (0.3ms)[0m  [1m[34mSELECT AVG("employees"."salary") FROM "employees" WHERE "employees"."country" = $1 AND "employees"."job_title" = $2[0m  [["country", "India"], ["job_title", "Engineer"]]
+Completed 200 OK in 1ms (Views: 0.0ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_PATCH_/api/v1/employees/:id_returns_errors_with_invalid_data
+---------------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 16"], ["job_title", "Designer"], ["department", "Design"], ["country", "USA"], ["salary", "52815.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-05-28"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.375540"], ["updated_at", "2026-05-09 12:23:16.375540"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/employees/39" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#update as HTML
+  Parameters: {"employee"=>{"salary"=>"-1"}, "id"=>"39"}
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."id" = $1 LIMIT $2[0m  [["id", 39], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) AND "employees"."id" != $2 LIMIT $3[0m  [["email", "[FILTERED]"], ["id", 39], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 96ms (Views: 0.1ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 30.4ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees/salary_stats_returns_stats_for_country
+---------------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.4ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 17"], ["job_title", "Software Engineer"], ["department", "Finance"], ["country", "USA"], ["salary", "173049.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-04-11"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.474692"], ["updated_at", "2026-05-09 12:23:16.474692"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 18"], ["job_title", "Software Engineer"], ["department", "HR"], ["country", "India"], ["salary", "50000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-01-17"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.476147"], ["updated_at", "2026-05-09 12:23:16.476147"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 19"], ["job_title", "Software Engineer"], ["department", "Engineering"], ["country", "India"], ["salary", "100000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2023-04-07"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.477260"], ["updated_at", "2026-05-09 12:23:16.477260"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees/salary_stats?country=India" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#salary_stats as HTML
+  Parameters: {"country"=>"India"}
+  [1m[36mEmployee Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mCACHE Employee Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mEmployee Minimum (0.6ms)[0m  [1m[34mSELECT MIN("employees"."salary") FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mEmployee Maximum (0.3ms)[0m  [1m[34mSELECT MAX("employees"."salary") FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mEmployee Average (0.2ms)[0m  [1m[34mSELECT AVG("employees"."salary") FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+Completed 200 OK in 2ms (Views: 0.0ms | ActiveRecord: 1.4ms (5 queries, 1 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+----------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_POST_/api/v1/employees_returns_errors_with_invalid_data
+----------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 20"], ["job_title", "Designer"], ["department", "Engineering"], ["country", "USA"], ["salary", "51964.0"], ["email", "[FILTERED]"], ["date_of_joining", "2024-06-14"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.481821"], ["updated_at", "2026-05-09 12:23:16.481821"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/employees" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#create as HTML
+  Parameters: {"employee"=>{"full_name"=>""}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE "employees"."email" IS NULL LIMIT $1[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 2ms (Views: 0.0ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+-----------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_PATCH_/api/v1/employees/:id_updates_employee
+-----------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 21"], ["job_title", "Software Engineer"], ["department", "Engineering"], ["country", "USA"], ["salary", "103811.0"], ["email", "[FILTERED]"], ["date_of_joining", "2026-03-18"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.485713"], ["updated_at", "2026-05-09 12:23:16.485713"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/employees/44" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#update as HTML
+  Parameters: {"employee"=>{"salary"=>"999999"}, "id"=>"44"}
+  [1m[36mEmployee Load (0.2ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."id" = $1 LIMIT $2[0m  [["id", 44], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) AND "employees"."id" != $2 LIMIT $3[0m  [["email", "[FILTERED]"], ["id", 44], ["LIMIT", 1]]
+  [1m[36mEmployee Update (0.2ms)[0m  [1m[33mUPDATE "employees" SET "salary" = $1, "updated_at" = $2 WHERE "employees"."id" = $3[0m  [["salary", "999999.0"], ["updated_at", "2026-05-09 12:23:16.487671"], ["id", 44]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mEmployee Load (0.1ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."id" = $1 LIMIT $2[0m  [["id", 44], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+-----------------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees/department_stats_returns_department_data
+-----------------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 22"], ["job_title", "Data Analyst"], ["department", "Data"], ["country", "UK"], ["salary", "117753.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-05-20"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.489984"], ["updated_at", "2026-05-09 12:23:16.489984"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 23"], ["job_title", "Data Analyst"], ["department", "Engineering"], ["country", "India"], ["salary", "80000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-03-19"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.491066"], ["updated_at", "2026-05-09 12:23:16.491066"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees/department_stats?country=India" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#department_stats as HTML
+  Parameters: {"country"=>"India"}
+  [1m[36mEmployee Load (0.4ms)[0m  [1m[34mSELECT "employees"."department", COUNT(*) as employee_count, MIN(salary) as min_salary, MAX(salary) as max_salary, ROUND(AVG(salary), 2) as avg_salary FROM "employees" WHERE "employees"."country" = $1 GROUP BY "employees"."department"[0m  [["country", "India"]]
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees_supports_filter_by_country
+---------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 24"], ["job_title", "Data Analyst"], ["department", "Data"], ["country", "UK"], ["salary", "84712.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-02-25"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.494075"], ["updated_at", "2026-05-09 12:23:16.494075"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 25"], ["job_title", "Software Engineer"], ["department", "Engineering"], ["country", "Japan"], ["salary", "140875.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-10-01"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.495083"], ["updated_at", "2026-05-09 12:23:16.495083"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees?country=Japan" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#index as HTML
+  Parameters: {"country"=>"Japan"}
+  [1m[36mEmployee Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "Japan"]]
+  [1m[36mEmployee Load (0.5ms)[0m  [1m[34mSELECT "employees".* FROM "employees" WHERE "employees"."country" = $1 ORDER BY "employees"."full_name" ASC LIMIT $2 OFFSET $3[0m  [["country", "Japan"], ["LIMIT", 25], ["OFFSET", 0]]
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.8ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+------------------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees/top_countries_returns_top_countries
+------------------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 26"], ["job_title", "Product Manager"], ["department", "HR"], ["country", "Germany"], ["salary", "116437.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-02-18"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.499016"], ["updated_at", "2026-05-09 12:23:16.499016"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 27"], ["job_title", "DevOps Engineer"], ["department", "Product"], ["country", "USA"], ["salary", "150000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2024-08-29"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.500139"], ["updated_at", "2026-05-09 12:23:16.500139"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 28"], ["job_title", "Data Analyst"], ["department", "Data"], ["country", "India"], ["salary", "50000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2021-12-29"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.501149"], ["updated_at", "2026-05-09 12:23:16.501149"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees/top_countries" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#top_countries as HTML
+  [1m[36mEmployee Load (0.4ms)[0m  [1m[34mSELECT country, ROUND(AVG(salary), 2) as avg_salary, COUNT(*) as employee_count FROM "employees" GROUP BY "employees"."country" ORDER BY avg_salary DESC LIMIT $1[0m  [["LIMIT", 10]]
+Completed 200 OK in 1ms (Views: 0.3ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------------------------------------
+Api::V1::EmployeesControllerTest: test_GET_/api/v1/employees_returns_list_of_employees
+--------------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.3ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 29"], ["job_title", "Product Manager"], ["department", "Design"], ["country", "Canada"], ["salary", "115353.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-10-27"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.504243"], ["updated_at", "2026-05-09 12:23:16.504243"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/employees" for 127.0.0.1 at 2026-05-09 17:53:16 +0530
+Processing by Api::V1::EmployeesController#index as HTML
+  [1m[36mEmployee Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees"[0m
+  [1m[36mEmployee Load (0.6ms)[0m  [1m[34mSELECT "employees".* FROM "employees" ORDER BY "employees"."full_name" ASC LIMIT $1 OFFSET $2[0m  [["LIMIT", 25], ["OFFSET", 0]]
+Completed 200 OK in 1ms (Views: 0.2ms | ActiveRecord: 0.7ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+------------------------------------------------------------------------------
+EmployeeTest: test_average_salary_by_title_and_country_returns_correct_average
+------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 30"], ["job_title", "Software Engineer"], ["department", "HR"], ["country", "India"], ["salary", "60000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2023-08-26"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.507946"], ["updated_at", "2026-05-09 12:23:16.507946"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 31"], ["job_title", "Software Engineer"], ["department", "Finance"], ["country", "India"], ["salary", "80000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2023-05-23"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.509083"], ["updated_at", "2026-05-09 12:23:16.509083"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 32"], ["job_title", "Designer"], ["department", "Data"], ["country", "India"], ["salary", "50000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-04-13"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.510087"], ["updated_at", "2026-05-09 12:23:16.510087"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEmployee Average (0.2ms)[0m  [1m[34mSELECT AVG("employees"."salary") FROM "employees" WHERE "employees"."country" = $1 AND "employees"."job_title" = $2[0m  [["country", "India"], ["job_title", "Software Engineer"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_country
+------------------------------------------------------
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_full_name
+--------------------------------------------------------
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+------------------------------------------------------------------------------
+EmployeeTest: test_salary_stats_by_country_returns_min,_max,_avg_for_a_country
+------------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 34"], ["job_title", "DevOps Engineer"], ["department", "Design"], ["country", "India"], ["salary", "50000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-01-01"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.514419"], ["updated_at", "2026-05-09 12:23:16.514419"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.3ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 35"], ["job_title", "Product Manager"], ["department", "Data"], ["country", "India"], ["salary", "100000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2022-11-21"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.515540"], ["updated_at", "2026-05-09 12:23:16.515540"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 36"], ["job_title", "Product Manager"], ["department", "Engineering"], ["country", "India"], ["salary", "75000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2021-07-28"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.516804"], ["updated_at", "2026-05-09 12:23:16.516804"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 37"], ["job_title", "Software Engineer"], ["department", "Data"], ["country", "USA"], ["salary", "200000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2026-04-17"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.517837"], ["updated_at", "2026-05-09 12:23:16.517837"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEmployee Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mCACHE Employee Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mEmployee Minimum (0.2ms)[0m  [1m[34mSELECT MIN("employees"."salary") FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mEmployee Maximum (0.2ms)[0m  [1m[34mSELECT MAX("employees"."salary") FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mEmployee Average (0.1ms)[0m  [1m[34mSELECT AVG("employees"."salary") FROM "employees" WHERE "employees"."country" = $1[0m  [["country", "India"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_date_of_joining
+--------------------------------------------------------------
+  [1m[36mEmployee Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------------------------------
+EmployeeTest: test_average_salary_by_title_and_country_returns_nil_when_no_match
+--------------------------------------------------------------------------------
+  [1m[36mEmployee Average (0.1ms)[0m  [1m[34mSELECT AVG("employees"."salary") FROM "employees" WHERE "employees"."country" = $1 AND "employees"."job_title" = $2[0m  [["country", "Nowhere"], ["job_title", "NonExistent"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+----------------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_with_invalid_email_format
+----------------------------------------------------------------
+  [1m[36mEmployee Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+-------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_with_zero_salary
+-------------------------------------------------------
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+----------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_email
+----------------------------------------------------
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE "employees"."email" IS NULL LIMIT $1[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+-------------------------------------------------------------------------
+EmployeeTest: test_salary_distribution_by_department_returns_correct_data
+-------------------------------------------------------------------------
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 42"], ["job_title", "Data Analyst"], ["department", "Engineering"], ["country", "India"], ["salary", "80000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-12-29"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.524991"], ["updated_at", "2026-05-09 12:23:16.524991"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.1ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 43"], ["job_title", "Data Analyst"], ["department", "Engineering"], ["country", "India"], ["salary", "90000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2026-03-15"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.526018"], ["updated_at", "2026-05-09 12:23:16.526018"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 44"], ["job_title", "Designer"], ["department", "HR"], ["country", "India"], ["salary", "50000.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-07-03"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.527057"], ["updated_at", "2026-05-09 12:23:16.527057"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEmployee Load (0.3ms)[0m  [1m[34mSELECT "employees"."department", COUNT(*) as employee_count, MIN(salary) as min_salary, MAX(salary) as max_salary, ROUND(AVG(salary), 2) as avg_salary FROM "employees" WHERE "employees"."country" = $1 GROUP BY "employees"."department"[0m  [["country", "India"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_employment_type
+--------------------------------------------------------------
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+-----------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_with_duplicate_email
+-----------------------------------------------------------
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mEmployee Create (0.2ms)[0m  [1m[32mINSERT INTO "employees" ("full_name", "job_title", "department", "country", "salary", "email", "date_of_joining", "employment_type", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["full_name", "Employee 46"], ["job_title", "Product Manager"], ["department", "Data"], ["country", "USA"], ["salary", "106045.0"], ["email", "[FILTERED]"], ["date_of_joining", "2025-07-21"], ["employment_type", "full_time"], ["created_at", "2026-05-09 12:23:16.530295"], ["updated_at", "2026-05-09 12:23:16.530295"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEmployee Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+-----------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_salary
+-----------------------------------------------------
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+--------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_job_title
+--------------------------------------------------------
+  [1m[36mEmployee Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------------
+EmployeeTest: test_should_be_valid_with_all_required_attributes
+---------------------------------------------------------------
+  [1m[36mEmployee Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+---------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_without_department
+---------------------------------------------------------
+  [1m[36mEmployee Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+-----------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_with_negative_salary
+-----------------------------------------------------------
+  [1m[36mEmployee Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+-------------------------------------------------------------------
+EmployeeTest: test_should_not_be_valid_with_invalid_employment_type
+-------------------------------------------------------------------
+  [1m[36mEmployee Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "employees" WHERE LOWER("employees"."email") = LOWER($1) LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
