@@ -1,0 +1,39 @@
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (163.5ms)[0m  [1m[35mCREATE DATABASE "salary_management_tdd_development" ENCODING = 'unicode' /*application='SalaryManagementTdd'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (83.4ms)[0m  [1m[35mCREATE DATABASE "salary_management_tdd_test" ENCODING = 'unicode' /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY) /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (1.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8717103772364135085) /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-05-09 12:17:53.625096', '2026-05-09 12:17:53.625099') RETURNING "key" /*application='SalaryManagementTdd'*/[0m
+Migrating to CreateEmployees (20260509121500)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE TABLE "employees" ("id" bigserial primary key, "full_name" character varying NOT NULL, "job_title" character varying NOT NULL, "department" character varying NOT NULL, "country" character varying NOT NULL, "salary" decimal(12,2) NOT NULL, "email" character varying NOT NULL, "date_of_joining" date NOT NULL, "employment_type" character varying DEFAULT 'full_time' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL) /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE INDEX "index_employees_on_country" ON "employees" ("country") /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE INDEX "index_employees_on_job_title" ON "employees" ("job_title") /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE INDEX "index_employees_on_department" ON "employees" ("department") /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_employees_on_email" ON "employees" ("email") /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260509121500') RETURNING "version" /*application='SalaryManagementTdd'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(8717103772364135085) /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='SalaryManagementTdd'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (11.5ms)[0m  [1m[35mCREATE DATABASE "salary_management_tdd_development" ENCODING = 'unicode' /*application='SalaryManagementTdd'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mSET search_path TO public /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (12.3ms)[0m  [1m[35mCREATE DATABASE "salary_management_tdd_test" ENCODING = 'unicode' /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8717103772364135085) /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(8717103772364135085) /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='SalaryManagementTdd'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (13.4ms)[0m  [1m[35mCREATE DATABASE "salary_management_tdd_development" ENCODING = 'unicode' /*application='SalaryManagementTdd'*/[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[35mSET search_path TO public /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (8.1ms)[0m  [1m[35mCREATE DATABASE "salary_management_tdd_test" ENCODING = 'unicode' /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8717103772364135085) /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='SalaryManagementTdd'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_advisory_unlock(8717103772364135085) /*application='SalaryManagementTdd'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='SalaryManagementTdd'*/[0m
